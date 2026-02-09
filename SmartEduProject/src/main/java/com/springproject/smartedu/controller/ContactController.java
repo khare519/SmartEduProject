@@ -1,7 +1,8 @@
 package com.springproject.smartedu.controller;
 
 import com.springproject.smartedu.model.Contact;
-import com.springproject.smartedu.service.ContactService;
+import com.springproject.smartedu.service.IContactService;
+import com.springproject.smartedu.service.impl.ContactServiceImpl;
 import jakarta.validation.Valid;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -24,10 +25,10 @@ import static org.springframework.web.bind.annotation.RequestMethod.POST;
 @Controller
 public class ContactController {
 
-    private final ContactService contactService;
+    private final IContactService contactService;
 
     @Autowired
-    public ContactController(ContactService contactService) {
+    public ContactController(IContactService contactService) {
         this.contactService = contactService;
     }
 

@@ -1,7 +1,7 @@
 package com.springproject.smartedu.controller;
 
 import com.springproject.smartedu.model.Person;
-import com.springproject.smartedu.service.PersonService;
+import com.springproject.smartedu.service.impl.PersonServiceImpl;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
@@ -19,7 +19,7 @@ import jakarta.validation.Valid;
 public class PublicController {
 
     @Autowired
-    PersonService personService;
+    PersonServiceImpl personService;
 
     @RequestMapping(value ="/register",method = { RequestMethod.GET})
     public String displayRegisterPage(Model model) {

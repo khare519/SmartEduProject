@@ -2,6 +2,7 @@ package com.springproject.smartedu.controller;
 
 import com.springproject.smartedu.model.Holiday;
 import com.springproject.smartedu.repository.HolidaysRepository;
+import com.springproject.smartedu.service.IHolidayService;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
@@ -18,7 +19,7 @@ import java.util.stream.StreamSupport;
 public class HolidaysController {
 
     @Autowired
-    private HolidaysRepository holidaysRepository;
+    private IHolidayService holidayService;
 
     @GetMapping("/holidays/{display}")
     public String displayHolidays(@PathVariable String display,Model model) {
@@ -30,10 +31,7 @@ public class HolidaysController {
         }else if(null != display && display.equals("festival")){
             model.addAttribute("festival",true);
         }
-        Iterable<Holiday> holidays = holidaysRepository.findAll();
-        List<Holiday> holidayList = StreamSupport
-                .stream(holidays.spliterator(), false)
-                .collect(Collectors.toList());
+        List<Holiday> holidayList = holidayService.getAllHolidays();
         Holiday.Type[] types = Holiday.Type.values();
         for (Holiday.Type type : types) {
             model.addAttribute(type.toString(),

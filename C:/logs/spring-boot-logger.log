@@ -1,0 +1,15 @@
+2026-02-03 16:37:51,212 ERROR c.s.s.c.DashboardController [http-nio-8080-exec-7] Error message from the Dashboard page
+2026-02-03 16:37:51,214 ERROR c.s.s.c.DashboardController [http-nio-8080-exec-7] PageSize from properties files=10
+2026-02-03 16:37:51,214 ERROR c.s.s.c.DashboardController [http-nio-8080-exec-7] PageSize from env=10
+2026-02-03 16:37:51,215 ERROR c.s.s.c.DashboardController [http-nio-8080-exec-7] Success Msg=null
+2026-02-03 16:37:51,215 ERROR c.s.s.c.DashboardController [http-nio-8080-exec-7] PageSize from env=/Library/Java/JavaVirtualMachines/jdk-17.jdk/Contents/Home
+2026-02-03 16:42:28,297 ERROR c.s.s.c.DashboardController [http-nio-8080-exec-9] Error message from the Dashboard page
+2026-02-03 16:42:28,299 ERROR c.s.s.c.DashboardController [http-nio-8080-exec-9] PageSize from properties files=10
+2026-02-03 16:42:28,301 ERROR c.s.s.c.DashboardController [http-nio-8080-exec-9] PageSize from env=10
+2026-02-03 16:42:28,301 ERROR c.s.s.c.DashboardController [http-nio-8080-exec-9] Success Msg=null
+2026-02-03 16:42:28,301 ERROR c.s.s.c.DashboardController [http-nio-8080-exec-9] PageSize from env=/Library/Java/JavaVirtualMachines/jdk-17.jdk/Contents/Home
+2026-02-03 17:03:02,970 ERROR c.s.s.c.DashboardController [http-nio-8080-exec-3] Error message from the Dashboard page
+2026-02-03 17:03:02,971 ERROR c.s.s.c.DashboardController [http-nio-8080-exec-3] PageSize from properties files=10
+2026-02-03 17:03:02,972 ERROR c.s.s.c.DashboardController [http-nio-8080-exec-3] PageSize from env=10
+2026-02-03 17:03:02,972 ERROR c.s.s.c.DashboardController [http-nio-8080-exec-3] Success Msg=null
+2026-02-03 17:03:02,972 ERROR c.s.s.c.DashboardController [http-nio-8080-exec-3] PageSize from env=/Library/Java/JavaVirtualMachines/jdk-17.jdk/Contents/Home

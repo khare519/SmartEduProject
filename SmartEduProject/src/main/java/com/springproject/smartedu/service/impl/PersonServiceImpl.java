@@ -1,4 +1,4 @@
-package com.springproject.smartedu.service;
+package com.springproject.smartedu.service.impl;
 
 import com.springproject.smartedu.constants.SmartEduConstants;
 import com.springproject.smartedu.model.Person;
@@ -10,7 +10,7 @@ import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
 @Service
-public class PersonService {
+public class PersonServiceImpl {
 
     @Autowired
     private PersonRepository personRepository;

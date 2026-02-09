@@ -6,6 +6,7 @@ import com.springproject.smartedu.model.Person;
 import com.springproject.smartedu.repository.CoursesRepository;
 import com.springproject.smartedu.repository.PersonRepository;
 import com.springproject.smartedu.repository.SmartClassRepository;
+import com.springproject.smartedu.service.IAdminService;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Sort;
@@ -24,17 +25,11 @@ import java.util.Optional;
 public class AdminController {
 
     @Autowired
-    SmartClassRepository smartClassRepository;
-
-    @Autowired
-    PersonRepository personRepository;
-
-    @Autowired
-    CoursesRepository coursesRepository;
+    private IAdminService adminService;
 
     @RequestMapping("/displayClasses")
     public ModelAndView displayClasses(Model model) {
-        List<SmartClass> eazyClasses = smartClassRepository.findAll();
+        List<SmartClass> eazyClasses = adminService.getAllClasses();
         ModelAndView modelAndView = new ModelAndView("classes.html");
         modelAndView.addObject("eazyClasses",eazyClasses);
         modelAndView.addObject("eazyClass", new SmartClass());
@@ -43,19 +38,14 @@ public class AdminController {
 
     @PostMapping("/addNewClass")
     public ModelAndView addNewClass(Model model, @ModelAttribute("eazyClass") SmartClass eazyClass) {
-        smartClassRepository.save(eazyClass);
+        adminService.saveClass(eazyClass);
         ModelAndView modelAndView = new ModelAndView("redirect:/admin/displayClasses");
         return modelAndView;
     }
 
     @RequestMapping("/deleteClass")
     public ModelAndView deleteClass(Model model, @RequestParam int id) {
-        Optional<SmartClass> eazyClass = smartClassRepository.findById(id);
-        for(Person person : eazyClass.get().getPersons()){
-            person.setSmartClass(null);
-            personRepository.save(person);
-        }
-        smartClassRepository.deleteById(id);
+        adminService.deleteClass(id);
         ModelAndView modelAndView = new ModelAndView("redirect:/admin/displayClasses");
         return modelAndView;
     }
@@ -65,7 +55,7 @@ public class AdminController {
                                         @RequestParam(value = "error", required = false) String error) {
         String errorMessage = null;
         ModelAndView modelAndView = new ModelAndView("students.html");
-        Optional<SmartClass> eazyClass = smartClassRepository.findById(classId);
+        Optional<SmartClass> eazyClass = adminService.getClassById(classId);
         modelAndView.addObject("eazyClass",eazyClass.get());
         modelAndView.addObject("person",new Person());
         session.setAttribute("eazyClass",eazyClass.get());
@@ -80,16 +70,16 @@ public class AdminController {
     public ModelAndView addStudent(Model model, @ModelAttribute("person") Person person, HttpSession session) {
         ModelAndView modelAndView = new ModelAndView();
         SmartClass eazyClass = (SmartClass) session.getAttribute("eazyClass");
-        Person personEntity = personRepository.readByEmail(person.getEmail());
+        Person personEntity = adminService.findPersonByEmail(person.getEmail());
         if(personEntity==null || !(personEntity.getPersonId()>0)){
             modelAndView.setViewName("redirect:/admin/displayStudents?classId="+eazyClass.getClassId()
                     +"&error=true");
             return modelAndView;
         }
         personEntity.setSmartClass(eazyClass);
-        personRepository.save(personEntity);
+        adminService.savePerson(personEntity);
         eazyClass.getPersons().add(personEntity);
-        smartClassRepository.save(eazyClass);
+        adminService.saveClass(eazyClass);
         modelAndView.setViewName("redirect:/admin/displayStudents?classId="+eazyClass.getClassId());
         return modelAndView;
     }
@@ -97,10 +87,10 @@ public class AdminController {
     @GetMapping("/deleteStudent")
     public ModelAndView deleteStudent(Model model, @RequestParam int personId, HttpSession session) {
         SmartClass eazyClass = (SmartClass) session.getAttribute("eazyClass");
-        Optional<Person> person = personRepository.findById(personId);
+        Optional<Person> person = adminService.getPersonById(personId);
         person.get().setSmartClass(null);
         eazyClass.getPersons().remove(person.get());
-        SmartClass eazyClassSaved = smartClassRepository.save(eazyClass);
+        SmartClass eazyClassSaved = adminService.saveClass(eazyClass);
         session.setAttribute("eazyClass",eazyClassSaved);
         ModelAndView modelAndView = new ModelAndView("redirect:/admin/displayStudents?classId="+eazyClass.getClassId());
         return modelAndView;
@@ -109,7 +99,7 @@ public class AdminController {
     @GetMapping("/displayCourses")
     public ModelAndView displayCourses(Model model) {
         //List<Courses> courses = coursesRepository.findByOrderByNameDesc();
-        List<Courses> courses = coursesRepository.findAll(Sort.by("name").descending());
+        List<Courses> courses = adminService.getAllCourses();
         ModelAndView modelAndView = new ModelAndView("courses_secure.html");
         modelAndView.addObject("courses",courses);
         modelAndView.addObject("course", new Courses());
@@ -119,7 +109,7 @@ public class AdminController {
     @PostMapping("/addNewCourse")
     public ModelAndView addNewCourse(Model model, @ModelAttribute("course") Courses course) {
         ModelAndView modelAndView = new ModelAndView();
-        coursesRepository.save(course);
+        adminService.saveCourse(course);
         modelAndView.setViewName("redirect:/admin/displayCourses");
         return modelAndView;
     }
@@ -129,7 +119,7 @@ public class AdminController {
                  ,HttpSession session,@RequestParam(required = false) String error) {
         String errorMessage = null;
         ModelAndView modelAndView = new ModelAndView("course_students.html");
-        Optional<Courses> courses = coursesRepository.findById(id);
+        Optional<Courses> courses = adminService.getCourseById(id);
         modelAndView.addObject("courses",courses.get());
         modelAndView.addObject("person",new Person());
         session.setAttribute("courses",courses.get());
@@ -145,7 +135,7 @@ public class AdminController {
                                            HttpSession session) {
         ModelAndView modelAndView = new ModelAndView();
         Courses courses = (Courses) session.getAttribute("courses");
-        Person personEntity = personRepository.readByEmail(person.getEmail());
+        Person personEntity = adminService.findPersonByEmail(person.getEmail());
         if(personEntity==null || !(personEntity.getPersonId()>0)){
             modelAndView.setViewName("redirect:/admin/viewStudents?id="+courses.getCourseId()
                     +"&error=true");
@@ -153,7 +143,7 @@ public class AdminController {
         }
         personEntity.getCourses().add(courses);
         courses.getPersons().add(personEntity);
-        personRepository.save(personEntity);
+        adminService.savePerson(personEntity);
         session.setAttribute("courses",courses);
         modelAndView.setViewName("redirect:/admin/viewStudents?id="+courses.getCourseId());
         return modelAndView;
@@ -163,10 +153,10 @@ public class AdminController {
     public ModelAndView deleteStudentFromCourse(Model model, @RequestParam int personId,
                                                 HttpSession session) {
         Courses courses = (Courses) session.getAttribute("courses");
-        Optional<Person> person = personRepository.findById(personId);
+        Optional<Person> person = adminService.getPersonById(personId);
         person.get().getCourses().remove(courses);
         courses.getPersons().remove(person);
-        personRepository.save(person.get());
+        adminService.savePerson(person.get());
         session.setAttribute("courses",courses);
         ModelAndView modelAndView = new
                 ModelAndView("redirect:/admin/viewStudents?id="+courses.getCourseId());

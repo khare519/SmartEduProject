@@ -1,9 +1,10 @@
-package com.springproject.smartedu.service;
+package com.springproject.smartedu.service.impl;
 
 import com.springproject.smartedu.config.SmartEduProps;
 import com.springproject.smartedu.constants.SmartEduConstants;
 import com.springproject.smartedu.model.Contact;
 import com.springproject.smartedu.repository.ContactRepository;
+import com.springproject.smartedu.service.IContactService;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Page;
@@ -18,7 +19,7 @@ Logger static property in the class at compilation time.
 * */
 @Slf4j
 @Service
-public class ContactService {
+public class ContactServiceImpl implements IContactService {
 
     @Autowired
     private ContactRepository contactRepository;
